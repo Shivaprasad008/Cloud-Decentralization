@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Your Files - Secure Cloud</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="main">
+        <header class="header">
+            <div class="logo">
+                <h1>Hybrid IPFS-Ethereum</h1>
+            </div>
+            <nav class="menu_nav">
+                <ul>
+                    <li><a href="{% url 'UploadFile' %}">Upload File</a></li>
+                    <li><a href="{% url 'DownloadFile' %}">Access Files</a></li>
+                    <li><a href="{% url 'index' %}">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="content">
+            <h2>Your Secure File Vault</h2>
+            
+            <div class="home-text" style="margin-bottom: 30px;">
+                <p>Recover and decrypt your files from the distributed storage network using your blockchain credentials.</p>
+            </div>
+
+            <div class="data-table">
+                {{ data|safe }}
+            </div>
+        </section>
+    </div>
+</body>
+</html>

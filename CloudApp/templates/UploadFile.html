@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload File - Secure Cloud</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="main">
+        <header class="header">
+            <div class="logo">
+                <h1>Hybrid IPFS-Ethereum</h1>
+            </div>
+            <nav class="menu_nav">
+                <ul>
+                    <li><a href="{% url 'UploadFile' %}">Upload File</a></li>
+                    <li><a href="{% url 'DownloadFile' %}">Access Files</a></li>
+                    <li><a href="{% url 'index' %}">Logout</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="content">
+            <h2>Secure File Upload</h2>
+            
+            {% if data %}
+            <div class="safe-msg">
+                {{ data|safe }}
+            </div>
+            {% endif %}
+
+            <div class="home-text" style="margin-bottom: 30px;">
+                <p>Select a file to securely store on the Hybrid IPFS-Ethereum Network. Your file will be encrypted locally before transit.</p>
+            </div>
+
+            <form name="f1" method="post" action="{% url 'UploadFileAction' %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table align="center" style="max-width: 500px;">
+                    <tr>
+                        <td><strong>Select File</strong></td>
+                        <td><input type="file" name="t1" required></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" value="Upload & Secure File"></td>
+                    </tr>
+                </table>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

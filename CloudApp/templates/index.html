@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hybrid IPFS-Ethereum Cloud Storage</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="main">
+        <header class="header">
+            <div class="logo">
+                <h1>Hybrid IPFS-Ethereum</h1>
+            </div>
+            <nav class="menu_nav">
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'Login' %}">User Login</a></li>
+                    <li><a href="{% url 'Signup' %}">New Signup</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="content">
+            <h2>Welcome to Secure Decentralized Storage</h2>
+            <div class="home-text">
+                <p>Establishing a Collaborative and Secure Environment for Shared Data in the Cloud through Blockchain and IPFS Technology.</p>
+                <p style="margin-top: 20px; color: var(--primary-color); font-weight: 600;">{{ data }}</p>
+            </div>
+            <div style="margin-top: 40px; text-align: center;">
+                <p class="home-text">Advanced ECIES Encryption | Blockchain Auditing | IPFS Distributed Storage</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

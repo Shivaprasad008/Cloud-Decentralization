@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New User Signup - Secure Cloud</title>
+    <link href="{% static 'style.css' %}" rel="stylesheet" type="text/css" />
+    <script>
+        function validate(formObj) {
+            if(formObj.t1.value.length==0) { alert("Please Enter username"); formObj.t1.focus(); return false; }
+            if(formObj.t2.value.length==0) { alert("Please Enter password"); formObj.t2.focus(); return false; }
+            if(formObj.t3.value.length==0) { alert("Please Enter Contact No"); formObj.t3.focus(); return false; }
+            if(isNaN(formObj.t3.value)) { alert("Contact No must be numeric"); formObj.t3.focus(); return false; }
+            if(formObj.t5.value.length==0) { alert("Please Enter Email Id"); formObj.t5.focus(); return false; }
+            var filter = /^([a-zA-Z0-9_\.\-])+\@([a-z]+\.)+(com)+$/;
+            if (!filter.test(formObj.t5.value)) { window.alert('Please enter valid email address'); formObj.t5.focus(); return false; }
+            if(formObj.t6.value.length==0) { alert("Please Enter Address"); formObj.t6.focus(); return false; }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="main">
+        <header class="header">
+            <div class="logo">
+                <h1>Hybrid IPFS-Ethereum</h1>
+            </div>
+            <nav class="menu_nav">
+                <ul>
+                    <li><a href="{% url 'index' %}">Home</a></li>
+                    <li><a href="{% url 'Login' %}">User Login</a></li>
+                    <li><a href="{% url 'Signup' %}">New Signup</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="content">
+            <h2>User Registration</h2>
+            
+            {% if data %}
+            <div class="error-msg">
+                <center>{{ data|safe }}</center>
+            </div>
+            {% endif %}
+
+            <form name="f1" method="post" action="{% url 'SignupAction' %}" onsubmit="return validate(this);">
+                {% csrf_token %}
+                <table align="center">
+                    <tr>
+                        <td><strong>Username</strong></td>
+                        <td><input type="text" name="t1" placeholder="Choose a username"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Password</strong></td>
+                        <td><input name="t2" type="password" placeholder="Choose a password"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contact No</strong></td>
+                        <td><input name="t3" type="text" placeholder="Your phone number"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gender</strong></td>
+                        <td>
+                            <select name="t4">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email ID</strong></td>
+                        <td><input type="text" name="t5" placeholder="example@email.com"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Address</strong></td>
+                        <td><input name="t6" type="text" placeholder="Your full address"></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" value="Register Now"></td>
+                    </tr>
+                </table>
+            </form>
+        </section>
+    </div>
+</body>
+</html>
