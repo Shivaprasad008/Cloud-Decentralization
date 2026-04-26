@@ -1,2 +1,2 @@
-python manage.py runserver
+.\venv\Scripts\python.exe manage.py runserver
 pause
